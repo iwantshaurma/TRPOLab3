@@ -1,16 +1,26 @@
+using NUnit.Framework;
+using TRPOLab3.Lib;
+
 namespace TRPOLab3.Tests
 {
-    public class Tests
+    [TestFixture]
+    public class SegmentAreaTests
     {
-        [SetUp]
-        public void Setup()
-        {
-        }
-
         [Test]
-        public void Test1()
+        public void SegmentArea_ValidRadiusAndAngle_ReturnsCorrectValue()
         {
-            Assert.Pass();
+            // Arrange
+            var calc = new Calc();
+            double radius = 2.0;
+            double angle = Math.PI / 2; // 90 градусов в радианах
+            // Ожидаемое значение: 0.5 * 4 * (PI/2 - sin(PI/2)) = 2 * (PI/2 - 1) ≈ 1.14159
+            double expected = 0.5 * radius * radius * (angle - Math.Sin(angle));
+
+            // Act
+            double actual = calc.SegmentArea(radius, angle);
+
+            // Assert
+            Assert.AreEqual(expected, actual, 1e-10);
         }
     }
 }
