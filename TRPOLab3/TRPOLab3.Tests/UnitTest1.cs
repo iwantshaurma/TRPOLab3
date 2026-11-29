@@ -1,3 +1,4 @@
+using System;
 using NUnit.Framework;
 using TRPOLab3.Lib;
 
@@ -20,7 +21,29 @@ namespace TRPOLab3.Tests
             double actual = calc.SegmentArea(radius, angle);
 
             // Assert
-            Assert.AreEqual(expected, actual, 1e-10);
+            Assert.That(actual, Is.EqualTo(expected).Within(1e-10));
+        }
+
+        [Test]
+        public void SegmentArea_NegativeRadius_ThrowsArgumentException()
+        {
+            var calc = new Calc();
+            Assert.Throws<ArgumentException>(() => calc.SegmentArea(-1, Math.PI / 2));
+        }
+
+        [Test]
+        public void SegmentArea_ZeroOrNegativeAngle_ThrowsArgumentException()
+        {
+            var calc = new Calc();
+            Assert.Throws<ArgumentException>(() => calc.SegmentArea(2, 0));
+            Assert.Throws<ArgumentException>(() => calc.SegmentArea(2, -0.5));
+        }
+
+        [Test]
+        public void SegmentArea_AngleGreaterThanTwoPi_ThrowsArgumentException()
+        {
+            var calc = new Calc();
+            Assert.Throws<ArgumentException>(() => calc.SegmentArea(2, 2 * Math.PI + 0.1));
         }
     }
 }
