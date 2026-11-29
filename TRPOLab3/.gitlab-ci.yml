@@ -1,0 +1,22 @@
+image: mcr.microsoft.com/dotnet/sdk:8.0
+
+stages:
+  - test
+  - publish
+
+variables:
+  projectName: TRPOLab3
+
+test_job:
+  stage: test
+  script:
+    - dotnet test TRPOLab3.Tests
+
+publish_win:
+  stage: publish
+  script:
+    - dotnet publish TRPOLab3.ConsoleApp -c Release -r win-x64 -o ../$projectName.win-x64
+  artifacts:
+    name: $projectName.win-x64
+    paths:
+        - $projectName.win-x64/
