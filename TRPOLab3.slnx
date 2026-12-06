@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/Элементы решения/">
+    <File Path=".github/workflows/dotnet.yml" />
+    <File Path=".gitignore" />
+    <File Path=".gitlab-ci.yml" />
+  </Folder>
+  <Project Path="TRPOLab3.ConsoleApp/TRPOLab3.ConsoleApp.csproj" />
+  <Project Path="TRPOLab3.Tests/TRPOLab3.Tests.csproj" />
+  <Project Path="TRPOLab3/TRPOLab3.Lib.csproj" />
+</Solution>
