@@ -6,6 +6,7 @@
   </Folder>
   <Project Path="TRPOLab3.ConsoleApp/TRPOLab3.ConsoleApp.csproj" />
   <Project Path="TRPOLab3.Tests/TRPOLab3.Tests.csproj" />
+  <Project Path="TRPOLab3.WebApp/TRPOLab3.WebApp.csproj" Id="79f32b20-b91f-491e-bb55-a757d328e11f" />
   <Project Path="TRPOLab3.WpfApp/TRPOLab3.WpfApp.csproj" Id="67ff174d-c052-414e-a320-0af48aa03f2f" />
   <Project Path="TRPOLab3/TRPOLab3.Lib.csproj" />
 </Solution>
