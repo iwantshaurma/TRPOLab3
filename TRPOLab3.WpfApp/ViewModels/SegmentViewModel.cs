@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.CompilerServices;
+using System.Windows.Media.Imaging;
 using TRPOLab3.Lib;
 
 namespace TRPOLab3.WpfApp.ViewModels
@@ -19,10 +20,11 @@ namespace TRPOLab3.WpfApp.ViewModels
         private string _resultText = "—";
         private string _formulaText = "S = (R² / 2) · (α − sin α)";
         private string _constraintsText = "R > 0;  0 < α < 2π (в радианах)";
-        private string _imagePath = "pack://application:,,,/Assets/circle_segment.png";
+        private BitmapImage? _segmentImage;
 
         public SegmentViewModel()
         {
+            LoadSegmentImage();
             ValidateAndCalculate();
         }
 
@@ -93,16 +95,42 @@ namespace TRPOLab3.WpfApp.ViewModels
             }
         }
 
-        public string ImagePath
+        public BitmapImage? SegmentImage
         {
-            get => _imagePath;
+            get => _segmentImage;
             private set
             {
-                if (_imagePath != value)
+                if (_segmentImage != value)
                 {
-                    _imagePath = value;
+                    _segmentImage = value;
                     OnPropertyChanged();
                 }
+            }
+        }
+
+        private void LoadSegmentImage()
+        {
+            string diskPath = @"C:\Users\viktoriya\Desktop\трпо\TRPO-Lab3\TRPOLab3.WpfApp\Assets\circle_segment.png";
+            if (!System.IO.File.Exists(diskPath))
+            {
+                ResultText = $"Файл не найден: {diskPath}";
+                return;
+            }
+
+            try
+            {
+                var bitmap = new BitmapImage();
+                bitmap.BeginInit();
+                bitmap.UriSource = new Uri(diskPath, UriKind.Absolute);
+                bitmap.CacheOption = BitmapCacheOption.OnLoad;
+                bitmap.EndInit();
+                bitmap.Freeze();
+
+                SegmentImage = bitmap;
+            }
+            catch (Exception ex)
+            {
+                ResultText = $"Ошибка картинки: {ex.Message}";
             }
         }
 
@@ -121,7 +149,6 @@ namespace TRPOLab3.WpfApp.ViewModels
             {
                 double area = _calc.SegmentArea(radius, angle);
 
-                // Если до этого висела ошибка диапазона из SegmentArea, очищаем её
                 ClearErrors(nameof(RadiusInput));
                 ClearErrors(nameof(AngleInput));
 
